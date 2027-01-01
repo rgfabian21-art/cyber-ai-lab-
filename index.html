@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08111f" />
+    <title>Cyber Quest</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23153554'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='22' font-family='sans-serif' font-weight='900' fill='%2386e8ff'%3ECQ%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand" id="homeButton" aria-label="Open map">
+          <span class="brand-mark">CQ</span>
+          <span>
+            <strong>CYBER QUEST</strong>
+            <small>Training Terminal</small>
+          </span>
+        </button>
+        <button class="profile-button" id="profileButton" aria-label="Open profile">
+          <span class="level-ring" id="levelRing">1</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="screen active" id="mapScreen" aria-label="Mission map">
+          <div class="hero-card">
+            <div>
+              <p class="eyebrow">CURRENT MISSION</p>
+              <h1 id="missionTitle">Password Fortress</h1>
+              <p id="missionSubtitle">Protect the city by learning strong authentication.</p>
+            </div>
+            <div class="xp-block">
+              <span id="xpValue">0 XP</span>
+              <div class="progress-track"><div class="progress-fill" id="xpBar"></div></div>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-card"><span class="stat-icon cyan">◆</span><div><small>RANK</small><strong id="rankValue">Novice</strong></div></div>
+            <div class="stat-card"><span class="stat-icon orange">♢</span><div><small>STREAK</small><strong id="streakValue">0 days</strong></div></div>
+            <div class="stat-card"><span class="stat-icon purple">✦</span><div><small>SHIELDS</small><strong id="shieldsValue">3</strong></div></div>
+          </div>
+
+          <div class="section-heading">
+            <div><p class="eyebrow">MISSION BOARD</p><h2>Choose a zone</h2></div>
+            <span class="complete-count" id="completeCount">0 / 4 complete</span>
+          </div>
+
+          <div class="mission-grid" id="missionGrid"></div>
+        </section>
+
+        <section class="screen" id="lessonScreen" aria-label="Mission lesson">
+          <button class="back-button" id="lessonBack">← Mission map</button>
+          <div class="lesson-card" id="lessonCard"></div>
+        </section>
+
+        <section class="screen" id="quizScreen" aria-label="Mission challenge">
+          <button class="back-button" id="quizBack">← Mission map</button>
+          <div class="quiz-card" id="quizCard"></div>
+        </section>
+
+        <section class="screen" id="profileScreen" aria-label="Agent profile">
+          <button class="back-button" id="profileBack">← Mission map</button>
+          <div class="profile-card">
+            <div class="avatar">CQ</div>
+            <p class="eyebrow">AGENT PROFILE</p>
+            <h1>Cyber Guardian</h1>
+            <p class="muted" id="profileSummary">Complete missions to earn XP and shields.</p>
+            <div class="profile-stats">
+              <div><strong id="profileXp">0</strong><small>XP</small></div>
+              <div><strong id="profileComplete">0</strong><small>Missions</small></div>
+              <div><strong id="profileStreak">0</strong><small>Streak</small></div>
+            </div>
+            <button class="secondary-button" id="resetProgress">Reset progress</button>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <button class="nav-button active" data-screen="mapScreen"><span>⌂</span>Map</button>
+        <button class="nav-button" data-screen="lessonScreen" id="libraryNav"><span>▤</span>Intel</button>
+        <button class="nav-button" data-screen="profileScreen"><span>◉</span>Agent</button>
+      </nav>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
