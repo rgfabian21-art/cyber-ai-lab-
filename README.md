@@ -1,6 +1,6 @@
-# Cyber & AI Lab
+# Cyber Quest Studio
 
-A phone-first, dark black-and-blue interactive RPG for defensive cybersecurity and everyday AI.
+A phone-first WebView app that merges Cyber Quest missions with AI Code Studio.
 
 ## Play
 
@@ -12,14 +12,13 @@ python3 -m http.server 4173
 
 Then visit `http://localhost:4173`.
 
-## Missions
+## What's inside
 
-- **Password Fortress** — Create strong, unique passwords.
-- **Phishing Outpost** — Recognize deceptive messages.
-- **Privacy Vault** — Control app permissions and sharing.
-- **AI Observatory** — Verify AI answers and protect sensitive data.
+- **Map** — Graphic mission zones for passwords, phishing, privacy, and AI safety.
+- **Studio** — Phone layout with Files, Code, and Preview as full-screen panes, plus a live WebView preview.
+- **Tutor** — Demo tutor, plus optional Gemini, OpenAI, or Grok keys stored on the device.
+- **Student path** — Free, Student, Pro, and School demo plans.
 
-Progress, XP, ranks, and streaks are stored locally in `localStorage`.
+Progress, XP, ranks, streaks, studio files, and plan choice are stored locally in `localStorage`.
 
-> Practice only on systems you own or labs that allow it. No exploit steps, payloads, or malware.
-
+> Practice only on systems you own or labs that allow it. No exploit steps, payloads, or malware. Never paste real passwords or API secrets into tutor chat.
