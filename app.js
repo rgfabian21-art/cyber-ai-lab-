@@ -349,8 +349,10 @@ function setStudioMode(mode) {
   document.querySelector(".studio-split").dataset.mode = mode;
   document.getElementById("fileList").hidden = mode !== "files";
   const openFile = studioFiles.find(([id]) => id === currentFile);
-  document.getElementById("studioTitle").textContent =
-    mode === "files" ? "Files" : mode === "preview" ? "Preview" : (openFile ? openFile[1] : "Code");
+  const desktopStudio = window.matchMedia("(min-width: 760px)").matches;
+  document.getElementById("studioTitle").textContent = desktopStudio
+    ? (openFile ? openFile[1] : "Code")
+    : mode === "files" ? "Files" : mode === "preview" ? "Preview" : (openFile ? openFile[1] : "Code");
   document.querySelectorAll(".mode-button").forEach(button => {
     button.classList.toggle("active", button.dataset.mode === mode);
   });
@@ -388,7 +390,7 @@ function switchFile(id) {
   if (editor) monaco.editor.setModelLanguage(editor.getModel(), language);
   setCurrentCode(files[id]);
   renderFileTabs();
-  if (studioMode === "code") setStudioMode("code");
+  setStudioMode(studioMode);
 }
 
 function layoutEditor() {
@@ -413,10 +415,21 @@ function runPreview() {
   frame.srcdoc = doc;
 }
 
+function sameStudioFiles(left, right) {
+  return Boolean(left && right && left.html === right.html && left.css === right.css && left.js === right.js);
+}
+
 function loadMissionStudio(mission) {
-  files = { ...mission.studio };
+  const next = { ...mission.studio };
+  if (!sameStudioFiles(files, next) && !confirm("Replace the current studio files with this mission's starter code?")) {
+    studioMode = "code";
+    showScreen("studioScreen");
+    return;
+  }
+  files = next;
   currentFile = "html";
   studioMode = "code";
+  if (editor) monaco.editor.setModelLanguage(editor.getModel(), "html");
   setCurrentCode(files.html);
   renderFileTabs();
   saveProgress();
@@ -494,7 +507,9 @@ async function sendMessage(text) {
 }
 
 function setupEditor() {
+  const container = document.getElementById("editor-container");
   renderFileTabs();
+  container.hidden = true;
   fallback.hidden = false;
   fallback.value = files[currentFile];
   fallback.addEventListener("input", persistEditor);
@@ -502,9 +517,9 @@ function setupEditor() {
   if (!window.require) return;
   require.config({ paths: { vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs" } });
   require(["vs/editor/editor.main"], () => {
-    editor = monaco.editor.create(document.getElementById("editor-container"), {
+    editor = monaco.editor.create(container, {
       value: files[currentFile],
-      language: "html",
+      language: currentFile === "js" ? "javascript" : currentFile,
       theme: "vs-dark",
       automaticLayout: true,
       fontSize: 14,
@@ -512,6 +527,7 @@ function setupEditor() {
       scrollBeyondLastLine: false,
       wordWrap: "on"
     });
+    container.hidden = false;
     fallback.hidden = true;
     editor.onDidChangeModelContent(persistEditor);
   });
