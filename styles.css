@@ -304,14 +304,13 @@ h1, h2, p { margin-top: 0; }
 .studio-split[data-mode="code"] .preview-pane,
 .studio-split[data-mode="preview"] .editor-pane,
 .studio-split[data-mode="files"] { display: none; }
-.studio-screen[data-mode="files"] .file-tabs,
-.studio-screen[data-mode="preview"] .file-tabs { display: none; }
 .studio-screen[data-mode="files"] .file-list { display: grid; flex: 1; }
 
 .editor-pane, .preview-pane, #editor-container, #editorFallback {
   min-height: 0;
   height: 100%;
 }
+#editor-container[hidden], #editorFallback[hidden] { display: none; }
 
 .editor-pane, .preview-pane {
   border: 1px solid var(--line);
@@ -357,6 +356,7 @@ h1, h2, p { margin-top: 0; }
   color: var(--text);
   border-radius: 10px;
   padding: 8px 10px;
+  font-size: 16px;
 }
 
 .chat-messages {
